@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine Sayang 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#1a0f2e,#16213e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    min-height:100vh;
+    overflow-x:hidden;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    padding:20px;
+    background:rgba(0,0,0,0.3);
+    border-radius:30px;
+    backdrop-filter:blur(10px);
+    border:2px solid rgba(255,107,157,0.3);
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,107,157,0.5);
+}
+
+h2{
+    text-shadow:0 0 15px rgba(255,107,157,0.4);
+}
+
+.typing{
+    font-size:1.2rem;
+    min-height:60px;
+    margin-bottom:20px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.gallery img{
+    width:150px;
+    height:200px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.3s;
+    animation:zoomIn 3s ease-in-out infinite alternate;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+    animation:none;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#ff6b9d,#ee9ca7);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(255,107,157,0.4);
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    position:relative;
+}
+
+.heart{
+    position:fixed;
+    color:white;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-100vh); opacity:0;}
+}
+
+@keyframes zoomIn{
+    0%{transform:scale(1);}
+    100%{transform:scale(1.08);}
+}
+
+@keyframes confetti-fall{
+    0%{
+        transform:translateY(0) rotateZ(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh) rotateZ(720deg);
+        opacity:0;
+    }
+}
+
+@keyframes roseFall{
+    0%{
+        transform:translateY(-100px) rotateZ(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh) rotateZ(360deg);
+        opacity:0;
+    }
+}
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    pointer-events:none;
+}
+
+.rose{
+    position:fixed;
+    font-size:2rem;
+    animation:roseFall 8s linear infinite;
+    pointer-events:none;
+}
+
+.popup{
+    position:fixed;
+    background:linear-gradient(135deg, rgba(255,107,157,0.95), rgba(238,156,167,0.95));
+    color:white;
+    padding:40px 30px;
+    border-radius:30px;
+    display:none;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    z-index:999;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    max-width:400px;
+    border:3px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(10px);
+    text-align:center;
+    animation:popupShow 0.5s ease-out;
+}
+
+@keyframes popupShow{
+    0%{opacity:0; transform:translate(-50%,-50%) scale(0.5);}
+    100%{opacity:1; transform:translate(-50%,-50%) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>Happy Valentine Sayangku 🤍</h1>
+
+<div class="typing" id="typing"></div>
+
+<div class="gallery">
+<img src="sisi1.jpeg">
+<img src="sisi2.jpeg">
+<img src="sisi3.jpeg">
+<img src="sisi4.jpeg">
+</div>
+
+<h2>Mau Jadi Valentine Aku? 💌</h2>
+
+<button onclick="yesAnswer()">IYA 🤍</button>
+<button id="noBtn" onmouseover="moveButton()">GAK 😜</button>
+</div>
+
+<div class="popup" id="popup">
+<h2>YEAAAY 🤍😭</h2>
+<p style="font-size:1rem; line-height:1.8; margin:20px 0;">
+Makasih udah jadi alasan aku senyum setiap hari.<br><br>
+Aku janji bakal jaga kamu, bahagiain kamu, dan nggak pernah ninggalin kamu.<br><br>
+Kamu adalah hadiah terbaik dari Tuhan untuk aku.<br><br>
+I love you so much beyond words 🤍🌹✨
+</p>
+</div>
+
+<script>
+const texts = [
+    "Dari sekian banyak hal indah di dunia ini, kamu adalah yang paling sempurna buat aku. Senyummu itu rumah. Tatapanmu itu tenang. Aku cuma mau kamu, hari ini, besok, dan selamanya 🤍",
+    "Setiap hari bersamamu terasa seperti mimpi indah yang aku takut akan bangun. Tapi aku harap mimpi ini terus berlanjut selamanya 💭✨",
+    "Kamu adalah alasan aku percaya akan cinta sejati. Karena dengan kamu, segalanya terasa lebih bermakna dan lebih indah 🌹",
+    "Aku nggak perlu bintang, bulan, atau pun harta. Asal kamu ada di sisiku, duniaku udah lengkap dan sempurna 🤍✨",
+    "Kamu bukan hanya nama di hati aku, tapi kamu adalah seluruh hidupku. Cinta aku untuk kamu tidak ada batasnya 💕"
+];
+
+let currentText = 0;
+let i = 0;
+
+function typing(){
+    const text = texts[currentText];
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+    } else {
+        setTimeout(()=>{
+            currentText = (currentText + 1) % texts.length;
+            i = 0;
+            document.getElementById("typing").innerHTML = "";
+            setTimeout(typing, 500);
+        }, 5000);
+    }
+}
+typing();
+
+function moveButton(){
+    const btn = document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*300+"px";
+    btn.style.left=Math.random()*300+"px";
+}
+
+function createConfetti(){
+    const colors = ['#ff6b9d','#ffa5c1','#ffb3d9','#ffc9e3','#ee9ca7','#f4a6d3'];
+    
+    for(let i = 0; i < 100; i++){
+        setTimeout(()=>{
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animation = `confetti-fall ${2 + Math.random() * 1}s linear forwards`;
+            document.body.appendChild(confetti);
+            
+            setTimeout(()=> confetti.remove(), 3500);
+        }, i * 30);
+    }
+}
+
+function yesAnswer(){
+    document.getElementById("popup").style.display="block";
+    createConfetti();
+    createRoses();
+    playRomanticAnimation();
+}
+
+function createRoses(){
+    for(let i = 0; i < 30; i++){
+        setTimeout(()=>{
+            const rose = document.createElement("div");
+            rose.className = "rose";
+            rose.innerHTML = "🌹";
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.animation = `roseFall ${6 + Math.random() * 3}s linear forwards`;
+            document.body.appendChild(rose);
+            
+            setTimeout(()=> rose.remove(), 9500);
+        }, i * 100);
+    }
+}
+
+function playRomanticAnimation(){
+    const messages = [
+        "Te amo 🤍",
+        "Forever yours 💕",
+        "Selamanya milikmu 🌹",
+        "My heart is yours 💗",
+        "Kamu segalanya buat ku ✨"
+    ];
+    
+    for(let i = 0; i < 15; i++){
+        setTimeout(()=>{
+            const msg = document.createElement("div");
+            msg.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+            msg.style.position = "fixed";
+            msg.style.left = Math.random() * 100 + "vw";
+            msg.style.top = Math.random() * 50 + "vh";
+            msg.style.fontSize = "1.5rem";
+            msg.style.opacity = "0.7";
+            msg.style.pointerEvents = "none";
+            msg.style.animation = "float 4s ease-out forwards";
+            document.body.appendChild(msg);
+            
+            setTimeout(()=> msg.remove(), 4000);
+        }, i * 200);
+    }
+}
+
+// Continuous rose fall
+setInterval(()=>{
+    const rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animation = `roseFall ${8 + Math.random() * 4}s linear forwards`;
+    document.body.appendChild(rose);
+    setTimeout(()=> rose.remove(), 12500);
+}, 500);
+
+// Floating hearts
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+20+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
